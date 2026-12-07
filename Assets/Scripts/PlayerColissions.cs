@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerColissions : MonoBehaviour
 {
@@ -105,6 +106,16 @@ private void onControllerColliderHit(ControllerColliderHit hit)
 
             Destroy(coll.gameObject);
             coll.transform.parent.Find("Afterburner").gameObject.SetActive(true);
+        }
+        if (coll.gameObject.CompareTag("Exit") && PickupCollect.pickupAmount == 4)
+        {
+            SceneManager.LoadScene(2);
+
+            Time.timeScale = 1;
+
+            Cursor.lockState = CursorLockMode.Locked;
+
+            Cursor.visible = false;
         }
     }
 

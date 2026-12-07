@@ -10,6 +10,7 @@ TagManager:
   - Tree
   - Pickup
   - RitualFlame
+  - Exit
   layers:
   - Default
   - TransparentFX
